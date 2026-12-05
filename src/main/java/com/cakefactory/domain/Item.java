@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 public class Item {
     String code;
     String name;
+    String description;
     BigDecimal price;
 
     @Override

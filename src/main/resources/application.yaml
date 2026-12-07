@@ -11,10 +11,19 @@ spring:
       schema: ${DB_SCHEMA}
     initialization-mode: always
 
+  flyway:
+    enabled: true
+    default-schema: ${DB_SCHEMA:cf}
+    schemas: ${DB_SCHEMA:cf}
+    create-schemas: true
+    locations:
+      - classpath:db/migration
+    baseline-on-migrate: true
+
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
     properties:
       hibernate:
         default_schema: ${DB_SCHEMA}

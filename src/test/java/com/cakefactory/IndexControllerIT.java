@@ -8,7 +8,6 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -22,10 +21,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Testcontainers
 @AutoConfigureMockMvc
 @Import(TestDatabaseConfiguration.class)
-@Sql(
-		scripts = {"/sql/schema.sql","/sql/data.sql"},
-		executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD
-)
 class IndexControllerIT {
 	@Autowired
 	MockMvc mockMvc;

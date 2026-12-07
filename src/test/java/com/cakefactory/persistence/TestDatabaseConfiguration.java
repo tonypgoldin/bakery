@@ -36,8 +36,7 @@ public class TestDatabaseConfiguration {
                 .withDatabaseName(getDbName())
                 .withUsername(getDbUsername())
                 .withPassword(getDbPassword())
-                .withUrlParam("DB_SCHEMA", getDbSchema())
-                .withInitScript("sql/schema.sql");
+                .withUrlParam("DB_SCHEMA", getDbSchema());
     }
 
 }

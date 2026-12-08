@@ -22,6 +22,7 @@ import static org.mockito.Mockito.when;
 class CatalogPersistenceAdapterTest {
     private static ItemEntity itemEntity(Long id, String name, String description, String price) {
         ItemEntity itemEntity = new ItemEntity();
+        itemEntity.setSku("P_" + id);
         itemEntity.setId(id);
         itemEntity.setName(name);
         itemEntity.setDescription(description);

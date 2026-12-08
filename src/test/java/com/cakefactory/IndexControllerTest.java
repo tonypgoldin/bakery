@@ -32,12 +32,12 @@ class IndexControllerTest {
     @DisplayName("index page returns the landing page")
     void returnsLandingPage() throws Exception {
         final List<Item> pastries = Arrays.asList(
-            new Item("abcr","All Butter Croissant", "A buttery croissant", new BigDecimal("0.75")),
-            new Item("ccr","Chocolate Croissant", "One for the chocolate lovers", new BigDecimal("0.95")),
-            new Item("b","Fresh Baguette", "Freshly baked in store", new BigDecimal("1.60")),
-            new Item("rv","Red Velvet", "The classic red velvet cake", new BigDecimal("3.95")),
-            new Item("vs","Victoria Sponge", "The traditional victoria sponge", new BigDecimal("5.45")),
-            new Item("cc","Carrot Cake", "A lovely cake", new BigDecimal("3.45"))
+            new Item("PASTRY_101", "abcr","All Butter Croissant", "A buttery croissant", new BigDecimal("0.75")),
+            new Item("PASTRY_102","ccr","Chocolate Croissant", "One for the chocolate lovers", new BigDecimal("0.95")),
+            new Item("PASTRY_103","b","Fresh Baguette", "Freshly baked in store", new BigDecimal("1.60")),
+            new Item("PASTRY_104","rv","Red Velvet", "The classic red velvet cake", new BigDecimal("3.95")),
+            new Item("PASTRY_105","vs","Victoria Sponge", "The traditional victoria sponge", new BigDecimal("5.45")),
+            new Item("PASTRY_106","cc","Carrot Cake", "A lovely cake", new BigDecimal("3.45"))
         );
 
         when(catalog.getPastries()).thenReturn(pastries);

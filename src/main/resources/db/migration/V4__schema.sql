@@ -1,0 +1,2 @@
+ALTER TABLE cf.items
+ADD COLUMN sku VARCHAR(10);

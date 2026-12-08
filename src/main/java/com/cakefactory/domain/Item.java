@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 public class Item {
+    String sku;
     String code;
     String name;
     String description;
@@ -17,6 +18,6 @@ public class Item {
 
     @Override
     public String toString() {
-        return String.format("%s (%s)", name, code);
+        return String.format("%s (%s)", name, sku);
     }
 }

@@ -1,0 +1,5 @@
+ALTER TABLE cf.items
+ALTER COLUMN sku SET NOT NULL;
+
+ALTER TABLE cf.items
+ADD CONSTRAINT uk_sku UNIQUE (sku);

@@ -10,7 +10,7 @@ import java.util.List;
 @Component
 public class CatalogPersistenceAdapter implements Catalog {
     private static Item item(ItemEntity entity) {
-        return new Item(entity.getCode(), entity.getName(), entity.getDescription(), entity.getPrice());
+        return new Item(entity.getSku(), entity.getCode(), entity.getName(), entity.getDescription(), entity.getPrice());
     }
 
     private final ItemsRepository itemsRepository;

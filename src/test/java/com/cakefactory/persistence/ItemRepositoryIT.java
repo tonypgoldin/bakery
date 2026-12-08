@@ -37,6 +37,7 @@ class ItemRepositoryIT {
     @Test
     void givenItem_whenSaved_thenItemIsSaved() {
         ItemEntity item = new ItemEntity();
+        item.setSku("P_101");
         item.setName("Chocolate Doughnut");
         item.setCode("cd");
         item.setDescription("Freshly baked in store!");

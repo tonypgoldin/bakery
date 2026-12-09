@@ -1,7 +1,7 @@
 package com.cakefactory.services;
 
 import com.cakefactory.domain.Item;
-import com.cakefactory.persistence.ItemEntity;
+import com.cakefactory.domain.Sku;
 import com.cakefactory.persistence.TestDatabaseConfiguration;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,7 +11,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -25,17 +24,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Import(TestDatabaseConfiguration.class)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class CatalogPersistenceAdapterIT {
-    private static ItemEntity itemEntity(Long id, String name, String description, String price) {
-        ItemEntity itemEntity = new ItemEntity();
-        itemEntity.setSku("P_" + id);
-        itemEntity.setId(id);
-        itemEntity.setName(name);
-        itemEntity.setDescription(description);
-        itemEntity.setPrice(new BigDecimal(price));
-
-        return itemEntity;
-    }
-
     @Autowired
     private CatalogPersistenceAdapter catalogPersistenceAdapter;
 
@@ -49,7 +37,25 @@ class CatalogPersistenceAdapterIT {
 
         assertThat(names).contains("Red Velvet", "Victoria Sponge", "Carrot Cake", "Fresh Baguette", "All Butter Croissant", "Chocolate Croissant");
 
-        Optional<Item> found = actual.stream().filter(i -> "PASTRY_101".equals(i.getSku())).findFirst();
+        Optional<Item> found = actual.stream().filter(i -> "PASTRY_101".equals(i.getSku().getIdentifier())).findFirst();
         assertThat(found).isPresent();
+    }
+
+    @Test
+    void givenPastries_whenFindingBySku_thenItemIsLoaded() {
+        Optional<Sku> sku = Sku.valueOf("PASTRY_102");
+
+        Optional<Item> actual = sku.flatMap(s -> catalogPersistenceAdapter.findBySku(s));
+        assertThat(actual).isPresent();
+
+        actual.ifPresent(i -> assertThat(i.getName()).isEqualTo("Chocolate Croissant"));
+    }
+
+    @Test
+    void givenNonExistantSku_whenFindingBySku_thenNoItemIsLoaded() {
+        Optional<Sku> sku = Sku.valueOf("PASTRY_502");
+
+        Optional<Item> actual = sku.flatMap(s -> catalogPersistenceAdapter.findBySku(s));
+        assertThat(actual).isEmpty();
     }
 }

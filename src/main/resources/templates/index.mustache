@@ -11,10 +11,10 @@
   <title>Cake Factory - Start Bootstrap Template</title>
 
   <!-- Bootstrap core CSS -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Custom styles for this template -->
-  <link href="css/shop-homepage.css" rel="stylesheet">
+  <link href="/css/shop-homepage.css" rel="stylesheet">
 
 </head>
 
@@ -41,6 +41,12 @@
       </div>
     </div>
   </nav>
+
+  <!-- basket header -->
+  <div id="basket" class="basket-header">
+    Basket: {{totalItems}} item(s)
+  </div>
+  <!-- ./basket header -->
 
   <!-- Page Content -->
   <div class="container">
@@ -94,13 +100,16 @@
               <div class="col-lg-4 col-md-6 mb-4">
                 <div class="card h-100">
 
-                  <div id={{sku}} class="card-body">
-                    <h4 class="card-title">
-                      <a href="#"> class="item-title">{{name}}</a>
-                    </h4>
-                    <h5 class="item-price">£{{price}}</h5>
-                    <p class="card-text">{{description}}</p>
-                  </div>
+                  <form action="/basket" method="POST">
+                      <div id={{sku}} class="card-body">
+                        <h4 class="card-title">
+                          <a href="#" class="item-title">{{name}}</a>
+                        </h4>
+                        <h5 class="item-price">£{{price}}</h5>
+                        <p class="card-text">{{description}}</p>
+                      </div>
+                      <button id="add_to_basket_btn" class="submit-item" type="button" data-id="{{sku}}">Add To Basket</button>
+                  </form>
                   <div class="card-footer">
                     <small class="text-muted">Available soon!</small>
                   </div>
@@ -131,7 +140,7 @@
   <!-- Bootstrap core JavaScript -->
   <script src="vendor/jquery/jquery.min.js"></script>
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
+  <script src="/js/items.js" defer></script>
 </body>
 
 </html>

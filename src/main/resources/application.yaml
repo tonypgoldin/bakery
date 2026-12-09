@@ -41,4 +41,4 @@ spring:
 
 logging:
   level:
-    org.springframework: WARN
+    org.springframework: DEBUG

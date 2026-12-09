@@ -4,9 +4,8 @@ import org.htmlunit.html.*;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class HomePage extends BasePage {
     public HomePage(HtmlPage page) {
@@ -18,32 +17,24 @@ public class HomePage extends BasePage {
         return (HtmlDivision) element;
     }
 
-    private void addItemToBasket(DomElement itemElement) {
-        HtmlElement basketElement = page.getHtmlElementById("basket");
-
-    }
-
     public List<String> getPastries() {
         final List<HtmlAnchor> anchors = page.getAnchors();
         return anchors.stream().map(DomNode::asNormalizedText).toList();
     }
 
     public void addItemToBasket(String sku) {
-        HtmlDivision itemElement = selectItemBySKU(sku);
-        Iterable<DomElement> iter = itemElement.getChildElements();
+        HtmlDivision div = selectItemBySKU(sku);
+        HtmlButton button = (HtmlButton) div.getByXPath(
+                "following-sibling::button"
+        ).get(0);
 
-        Stream<DomElement> stream = StreamSupport.stream(iter.spliterator(), false);
+        assertThat(button.getAttribute("id")).isEqualTo("add_to_basket_btn");
 
-        Optional<DomElement> found = stream.filter(s -> "add_to_basket_button".equals((s.getAttribute("id"))))
-                .findFirst();
-
-        found.ifPresent(element -> {
-            try {
-                element.click();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        try {
+            button.click();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public HtmlElement basketHeader() {

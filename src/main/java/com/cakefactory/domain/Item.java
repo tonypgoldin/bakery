@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 public class Item {
-    String sku;
+    Sku sku;
     String code;
     String name;
     String description;

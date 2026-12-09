@@ -19,4 +19,8 @@ public abstract class BasePage {
 
         return element.asNormalizedText();
     }
+
+    public Integer getStatusCode() {
+        return page.getWebResponse().getStatusCode();
+    }
 }
